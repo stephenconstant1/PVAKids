@@ -1,10 +1,10 @@
-import {drawSceneCaption} from './scene-caption.js?v=46.38';
-import {PatronArt,patronCycles} from './patron-art.js?v=46.38';
-import {runnerArtwork} from './runner-art.js?v=46.38';
-import {moneyIllustrationSvg} from './needs-wants.js?v=46.38';
-import {FinancialRunner} from './runner.js?v=46.38';
-import {RearRunCycle} from './rear-run.js?v=46.38';
-import {downtownVocabulary,downtownOpportunities,projectStreet,opportunity} from './downtown-data.js?v=46.38';
+import {drawSceneCaption} from './scene-caption.js?v=46.39';
+import {PatronArt,patronCycles} from './patron-art.js?v=46.39';
+import {runnerArtwork} from './runner-art.js?v=46.39';
+import {moneyIllustrationSvg} from './needs-wants.js?v=46.39';
+import {FinancialRunner} from './runner.js?v=46.39';
+import {RearRunCycle} from './rear-run.js?v=46.39';
+import {downtownVocabulary,downtownOpportunities,projectStreet,opportunity} from './downtown-data.js?v=46.39';
 import {stepBody} from './moneybread/platform-physics.js';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export class DowntownRunner extends FinancialRunner {
@@ -32,20 +32,20 @@ export class DowntownRunner extends FinancialRunner {
  snapshot(){return {...super.snapshot(),downtown:{stage:this.sceneState||'intro',incomeStreams:[...(this.incomeStreams||[])],choiceNumber:this.choiceNumber||0,lane:this.targetLane||0,artReady:Boolean(this.rearCycle?.ready),upperRoute:this.standingPlatform?.height||0,boost:this.slideBoostRemaining||0,wordPanelOpen:Boolean(this.wordPanelOpen),clearView:Boolean(this.flourish||this.routeEntities?.some(e=>!e.done&&e.depth>.45))},actionCue:this.sceneState==='running'?(this.sceneryTime<this.confirmationUntil?this.confirmation:this.routeCue()):'SAFE STOP · TAKE YOUR TIME'};}
  openMoneyBox(e){if(e.done)return;const flip=this.flourish?.kind==='flip';super.openMoneyBox(e);this.confirmation=flip?'FLIP BOX · +$10 BONUS':'QUESTION BOX · +$5 BONUS';this.confirmationUntil=this.sceneryTime+2.5;}
  rememberVocabulary(entity,action){const word=entity.word;if(!word)return;if(action==='COLLECTED'&&!this.vocabularyCollected.includes(word.term))this.vocabularyCollected.push(word.term);if(!this.vocabularySeen.includes(word.term))this.vocabularySeen.push(word.term);this.vocabEvent={serial:++this.vocabSerial,action:action==='COLLECTED'?'WORD COLLECTED':action,object:word.term,term:word.term,definition:word.definition,example:word.example,downtownIcon:word.icon,illustration:entity.illustration||word.illustration};}
- routeCue(){if(this.slideBoostRemaining>0)return 'SLIDE BOOST '+Math.ceil(this.slideBoostRemaining)+'s · INCOME AHEAD';if(this.standingPlatform)return 'UPPER PLATFORM · JUMP OR KEEP RUNNING';const e=this.routeEntities?.filter(e=>!e.done).sort((a,b)=>b.depth-a.depth)[0];if(!e)return '← / → DODGE · ↑ JUMP · ↓ DUCK · F FLIP';if(e.type==='patron')return 'PATRON CROSSING · GIVE ROOM · ← / →';if(e.type==='platform')return 'JUMP ONTO THE UPPER PLATFORM';if(e.type==='slidebooster')return 'S / SLIDE FOR A 3-SECOND SPEED BOOST';if(e.type==='moneybox')return 'FLIP ONTO ? FOR $10 BONUS GAME DOLLARS';if(e.type==='obstacle')return e.behavior==='overhead'?'DUCK OR DODGE THE BANNER':e.label+' · JUMP OR DODGE';return e.requiredHop?'JUMP FOR '+(e.category||'INCOME').toUpperCase():'COLLECT THE INCOME WORD CARDS';}
- spawnEncounter(){const n=this.routeSerial++,lane=[0,-1,1,0,1,-1][n%6],slot=n%12,rate=this.routeSpeed||.22;
+ routeCue(){if(this.slideBoostRemaining>0)return 'SLIDE BOOST '+Math.ceil(this.slideBoostRemaining)+'s · INCOME AHEAD';if(this.standingPlatform)return 'UPPER PLATFORM · JUMP OR KEEP RUNNING';const e=this.routeEntities?.filter(e=>!e.done).sort((a,b)=>b.depth-a.depth)[0];if(!e)return '← / → DODGE · ↑ JUMP · ↓ DUCK · F FLIP';if(e.type==='patron')return 'PATRON CROSSING · GIVE ROOM · ← / →';if(e.type==='platform')return 'JUMP ONTO THE UPPER PLATFORM';if(e.type==='slidebooster')return 'S / SLIDE FOR A 3-SECOND SPEED BOOST';if(e.type==='moneybox')return 'FLIP ONTO ? FOR $10 BONUS GAME DOLLARS';if(e.type==='obstacle')return e.behavior==='overhead'?'DUCK OR DODGE THE BANNER':e.label+' · JUMP OR DODGE';return e.requiredHop?'JUMP FOR '+(e.category||'INCOME').toUpperCase():'COLLECT THE INCOME WORD CARD';}
+ spawnEncounter(){if(this.routeEntities.some(e=>!e.done))return;const n=this.routeSerial++,lane=[0,-1,1,0,1,-1][n%6],slot=n%12,rate=this.routeSpeed||.22;
   if(slot===4){const loan=Math.floor(n/12)%2;this.routeEntities.push({type:'obstacle',lane,depth:0,behavior:'ground',shape:loan?'loan':'debt',label:loan?'LOAN HURDLE':'DEBT BALL',word:downtownVocabulary.find(w=>w.term==='loan')});return;}
   if(slot===7){const direction=Math.floor(n/12)%2?-1:1;this.routeEntities.push({type:'patron',lane:-direction,startLane:-direction,endLane:direction,depth:0,patron:Object.keys(patronCycles)[Math.floor(n/12)%3],done:false});return;}
   if(slot===8){this.routeEntities.push({type:'slidebooster',lane,depth:0,label:'SLIDE BOOST'});this.incomeAfterBoost=true;return;}
   if(slot===10){this.routeEntities.push({type:'moneybox',lane,depth:0,label:'FLIP + ?',requiredHop:80,x:150,y:180});return;}
   if(slot===11){this.routeEntities.push({type:'obstacle',lane,depth:0,behavior:'overhead',label:'DUCK'});return;}
-  let word=downtownVocabulary[this.wordCursor%downtownVocabulary.length],category='income',illustration=null,arc=slot===1||slot===3||slot===5||this.incomeAfterBoost;
+  let word=downtownVocabulary[this.wordCursor%downtownVocabulary.length],category='income',illustration=null,raised=slot===1||slot===3||slot===5||this.incomeAfterBoost;
   if(slot===1){word=downtownVocabulary.find(w=>w.term==='needs');category='needs';illustration=['home','food','water'][Math.floor(n/12)%3];}
   if(slot===3){word=downtownVocabulary.find(w=>w.term==='wants');category='wants';illustration=['toy','game','treat'][Math.floor(n/12)%3];}
   if(slot===5||this.incomeAfterBoost){word=downtownVocabulary[0];this.incomeAfterBoost=false;}
   if(![1,3,5].includes(slot)&&!this.incomeAfterBoost)this.wordCursor++;
-  if(slot===6){const platform={type:'platform',lane,depth:0,height:Math.floor(n/12)%2?176:144,done:false};this.routeEntities.push(platform);for(let i=0;i<3;i++)this.routeEntities.push({type:'collectible',lane,depth:-rate*(.4+i*.12),requiredHop:platform.height*.7,label:word.term,word,icon:word.icon,category:'income',value:1,kind:'lesson'});return;}
-  for(let i=0;i<5;i++)this.routeEntities.push({type:'collectible',lane,depth:-i*rate*.065,requiredHop:arc?[60,120,160,120,60][i]:0,label:illustration?({home:'Housing',food:'Groceries',water:'Water bill',toy:'Toy',game:'Game',treat:'Treat'}[illustration]):word.term,definition:word.definition,word,icon:word.icon,illustration,category,kind:'lesson',value:1,done:false});
+  if(slot===6){const platform={type:'platform',lane,depth:0,height:Math.floor(n/12)%2?176:144,done:false};this.routeEntities.push(platform);this.routeEntities.push({type:'collectible',lane,depth:-rate*.4,requiredHop:platform.height*.7,label:word.term,word,icon:word.icon,category:'income',value:1,kind:'lesson'});return;}
+  this.routeEntities.push({type:'collectible',lane,depth:0,requiredHop:raised?100:0,label:illustration?({home:'Housing',food:'Groceries',water:'Water bill',toy:'Toy',game:'Game',treat:'Treat'}[illustration]):word.term,definition:word.definition,word,icon:word.icon,illustration,category,kind:'lesson',value:1,done:false});
  }
  updateStep(dt,time){if(this.sceneState!=='running')return;this.sceneryTime+=dt;this.stepFlourish(dt);this.slideBoostRemaining=Math.max(0,(this.slideBoostRemaining||0)-dt);this.patronSlow=Math.max(0,(this.patronSlow||0)-dt);this.invulnerable=Math.max(0,this.invulnerable-dt);this.stateTime=Math.max(0,this.stateTime-dt);this.lane+=(this.targetLane-this.lane)*Math.min(1,dt*12);
   if(this.duckRemaining>0){this.duckRemaining=Math.max(0,this.duckRemaining-dt);this.syncDuck();}this.slideRemaining=Math.max(0,(this.slideRemaining||0)-dt);
@@ -56,7 +56,7 @@ export class DowntownRunner extends FinancialRunner {
    if(e.type==='collectible'){if(e.depth>=(e.requiredHop?.93:1)&&sameLane&&hop>=(e.requiredHop||0)){this.collect(e);if(this.completed)return;}else if(e.depth>1.06)e.done=true;continue;}
    if(e.type==='moneybox'){if(e.depth>=.93&&sameLane&&hop>=80){this.openMoneyBox(e);}else if(e.depth>1.06)e.done=true;continue;}
    if(e.depth<1)continue;e.done=true;
-   if(e.type==='slidebooster'){if(sameLane&&this.slideRemaining>0){this.slideBoostRemaining=3;this.confirmation='SLIDE BOOST · INCOME CARDS AHEAD';this.confirmationUntil=this.sceneryTime+3;}continue;}
+   if(e.type==='slidebooster'){if(sameLane&&this.slideRemaining>0){this.slideBoostRemaining=3;this.confirmation='SLIDE BOOST · INCOME PICKUP AHEAD';this.confirmationUntil=this.sceneryTime+3;}continue;}
    if(e.type==='patron'){if(sameLane){this.patronSlow=.8;this.confirmation='Give patrons room · Keep running';this.confirmationUntil=this.sceneryTime+1.4;}else this.avoided++;continue;}
    if(e.type==='obstacle'){const safe=!sameLane||(e.behavior==='ground'?hop>(e.shape==='debt'?78:e.shape==='loan'?66:35):this.player.duck);if(safe){this.avoided++;this.combo++;this.score+=10*this.combo;this.xp+=10*Math.max(1,Math.floor(this.combo/4)+1);this.rememberVocabulary(e,'CLEARED');}else this.hitObstacle({x:150,y:200,w:60,h:60,done:false,label:e.label,word:e.word});}
   }

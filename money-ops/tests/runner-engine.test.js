@@ -221,7 +221,7 @@ test('route boxes have a forgiving real jump window at every intensity and mode'
  }
 });
 
-test('spaced coin arcs require jumping and are reachable',()=>{
+test('the single Level 1 want requires jumping and is reachable',()=>{
  for(const phase of ['pre','post'])for(const intensityLevel of [0,1,1.5]){
   const make=()=>{const r=harness(1,phase,{intensityLevel}).runner;r.climb.introduced=true;r.routeBag=[0];r.routeGapRemaining=0;r.updateWaterfrontRoute(0,r.speed);r.routeGapRemaining=1e9;return r;};
   const sample=make();assert(sample.entities.every(e=>e.y+e.h<sample.playerBox().y),'standing must miss every coin');sample.destroy();
@@ -233,7 +233,7 @@ test('spaced coin arcs require jumping and are reachable',()=>{
    r.jump();for(let t=0;t<150;t++){r.routeGapRemaining=1e9;r.update(1/240,t/240);}
    best=Math.max(best,r.collected);r.destroy();
   }
-  assert(best>=3,`${phase}/${intensityLevel}: one jump should collect the airborne reward, got ${best}`);
+  assert.equal(best,1,`${phase}/${intensityLevel}: one jump should collect the single airborne reward, got ${best}`);
  }
 });
 
@@ -282,7 +282,10 @@ test('all 32 Arcade and Bonus routes complete at all three intensities without u
  const b=r.playerBox(),next=r.entities.filter(e=>!e.done&&['obstacle','moneybox','collectible'].includes(e.type)&&e.x+e.w>b.x).sort((a,b)=>a.x-b.x)[0];
  const duck=next?.behavior==='overhead'&&next.x<b.x+310;
  if(duck)r.holdDuck('bot');else r.releaseDuck('bot');
- if(next&&!duck&&next.x<b.x+b.w+(next.type==='collectible'?-20:r.speed*(next.type==='moneybox'?.035:.11))&&r.player.grounded)r.jump();
+ // The single raised want is the old arc's apex item: jump ahead of it,
+ // rather than waiting for a lower leading coin to enter the hitbox.
+ const lead=next?.type==='collectible'?(lesson===1?r.speed*jumpEnvelope(r.speed).flight/2-b.w/2-21:-20):r.speed*(next?.type==='moneybox'?.035:.11);
+ if(next&&!duck&&next.x<b.x+b.w+lead&&r.player.grounded)r.jump();
  r.update(.02,ticks*.02);ticks++;
  }
  assert(r.collected>=r.config.targetCoins&&r.lives>0,`Lesson ${lesson}/${phase}/${intensityLevel}: ${r.collected} coins, ${r.lives} lives at ${ticks*.02}s`);r.destroy();
@@ -317,7 +320,7 @@ test('encounter bags retain balance without a fixed repeating order',()=>{
 });
 
 
-test('one jump reaches all three raised wants across timing windows, paces, Arcade and Bonus',()=>{
+test('one jump reaches the single raised want across timing windows, paces, Arcade and Bonus',()=>{
  for(const phase of ['pre','post'])for(const multiplier of [.68,1,1.5])for(const pace of [WALK_SPEED,RUN_SPEED])for(const timing of [-.035,0,.035]){
   const r=harness(1,phase,{intensityLevel:multiplier===.68?0:multiplier}).runner;
   r.running=true;r.routeGapRemaining=1e9;
@@ -327,10 +330,10 @@ test('one jump reaches all three raised wants across timing windows, paces, Arca
   r.physics.vx=speed/RUNNER_ZOOM;r.speed=speed;
   const group=wantGroup(speed,()=>0),flight=jumpEnvelope(speed).flight,b=r.playerBox();
   const center=b.x+b.w/2+speed*(flight/2+timing);
-  r.entities=Array.from({length:3},(_,i)=>({...r.config.collectibleSet[0],type:'collectible',
-   x:center+(i-1)*group.step-21,y:r.ground-group.height-(i===1?group.rise:0),w:42,h:42,done:false}));
+  r.entities=Array.from({length:group.count},(_,i)=>({...r.config.collectibleSet[0],type:'collectible',
+   x:center+(i-(group.count-1)/2)*group.step-21,y:r.ground-group.height-(i===1?group.rise:0),w:42,h:42,done:false}));
   r.jump();for(let t=0;t<flight+.05;t+=1/120)r.update(1/120,t);
-  assert.equal(r.collected,3,`${phase}/${multiplier}/${pace}/${timing}: one raised arc must fit one jump`);r.destroy();
+  assert.equal(r.collected,1,`${phase}/${multiplier}/${pace}/${timing}: one raised want must fit one jump`);r.destroy();
  }
 });
 
@@ -413,3 +416,5 @@ test('learning encounters are closer but leave a full arc, landing and reaction 
 test('question boxes reward deliberate flips in every run mode without repeat payouts',()=>{for(const phase of ['pre','post'])for(const arcade of [false,true]){const {runner:r}=harness(2,phase,{arcade});r.start();assert(r.startFlourish('flip'));assert.equal(r.bonusMoney,0);const box={x:200,y:100,done:false};r.openMoneyBox(box);assert.equal(r.bonusMoney,10);assert.equal(r.stuntBonusMoney,5);r.openMoneyBox(box);assert.equal(r.bonusMoney,10);r.flourish=null;r.openMoneyBox({x:250,y:100,done:false});assert.equal(r.bonusMoney,15);r.destroy();}});
 test('slide boosters activate only by sliding and speed returns after the short burst',()=>{const {runner:r}=harness(1,'pre',{intensityLevel:0});r.start();r.routeGapRemaining=1e9;r.entities=[];for(let i=0;i<4;i++)r.update(.25,0);const speed=r.speed;r.spawnSlideBooster();const e=r.entities.at(-1);e.x=r.playerBox().x;r.slide();r.update(.01,0);assert(r.slideBoostRemaining>0);assert(e.done);r.update(.1,0);assert(r.speed>speed*1.1);for(let i=0;i<16;i++)r.update(.25,0);assert.equal(r.slideBoostRemaining,0);assert(r.speed<speed*1.05);r.destroy();});
 test('Down remains a duck near overhead hazards even after a directional combo arm',()=>{const{runner:r}=harness(2,'pre',{arcade:true});r.start();r.entities=[{type:'obstacle',behavior:'overhead',x:r.player.x+100,y:100,w:80,h:30}];r.keyDown({code:'ArrowRight',preventDefault(){}});r.keyDown({code:'ArrowDown',preventDefault(){}});assert(r.player.duck);assert.equal(r.flourish,null);r.destroy();});
+
+test('Levels 1 and 2 wait for one encounter to leave before introducing another at every pace',()=>{for(const lesson of [1,2])for(const phase of ['pre','post'])for(const intensityLevel of [0,1,1.5]){const {runner:r}=harness(lesson,phase,{intensityLevel});r.running=true;r.climb=null;r.arcade=false;r.routeBag=[0,1,2,3];r.routeGapRemaining=0;r.updateWaterfrontRoute(.01,r.speed);assert.equal(r.entities.length,1);const first=r.entities[0],serial=r.routeSlot;first.x=400;r.routeGapRemaining=0;r.updateWaterfrontRoute(.01,r.speed);assert.equal(r.entities.length,1);assert.equal(r.routeSlot,serial,'waiting does not consume encounters');first.x=-first.w-1;r.updateWaterfrontRoute(.01,r.speed);assert.equal(r.routeSlot,serial+1);assert.equal(r.entities.filter(e=>!e.done&&e.x+e.w>0).length,1);r.entities=[];r.routeBag=[2];r.routeGapRemaining=0;r.updateWaterfrontRoute(.01,r.speed);assert.equal(r.entities.length,1,'next collectible also stands alone');r.destroy();}});

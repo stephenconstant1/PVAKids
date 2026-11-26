@@ -1,5 +1,5 @@
-import { renderJobComic } from './job-comic.js?v=46.38';
-import { renderJobPractice, newJobPractice } from './job-practice.js?v=46.38';
+import { renderJobComic } from './job-comic.js?v=46.39';
+import { renderJobPractice, newJobPractice } from './job-practice.js?v=46.39';
 import { buildingArt } from './art.js';
 import { everestPatchLayer, everestPatchOverlay } from './crew-art.js';
 import { destination } from './destinations.js';

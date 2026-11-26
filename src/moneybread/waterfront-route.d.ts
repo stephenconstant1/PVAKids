@@ -27,7 +27,7 @@ export declare function coinGroup(speed: number, random?: () => number): {
     height: number;
     rise: number;
 };
-/** Wants sit higher than ordinary coin arcs; their spacing still follows one jump. */
+/** One raised want per jump; early learning encounters never form a cluster. */
 export declare function wantGroup(speed: number, random?: () => number): {
     count: number;
     step: number;

@@ -1,7 +1,7 @@
-import {drawSceneCaption} from './scene-caption.js?v=46.38';
-import {UploadedActionArt} from './uploaded-action-art.js?v=46.38';
-import {CharacterActionArt} from './character-action-art.js?v=46.38';
-import {drawMoneyIllustration} from './needs-wants.js?v=46.38';
+import {drawSceneCaption} from './scene-caption.js?v=46.39';
+import {UploadedActionArt} from './uploaded-action-art.js?v=46.39';
+import {CharacterActionArt} from './character-action-art.js?v=46.39';
+import {drawMoneyIllustration} from './needs-wants.js?v=46.39';
 import {runnerImage} from './moneybread/image-assets.js?v=46.22';
 import {WaterfrontClimb} from './waterfront-climb.js';
 import {stepBody,setCrouched,launchJump,WALK_SPEED,RUN_SPEED,GRAVITY,TILE,BODY_HEIGHT} from './moneybread/platform-physics.js';
@@ -94,7 +94,7 @@ export class FinancialRunner{
   const survivalSeconds=Math.max(0,(Date.now()-this.startedAt)/1000);
   this.onComplete({goalPoints:this.bonusGoalPoints||0,stuntPoints:this.stuntPoints||0,completed:true,skipped:reason==='skipped',reason,characterId:this.characterId,score:Math.round(this.score),coins:this.coins,collected:this.collected,bonusMoney:this.bonusMoney,xp:this.xp,distance:Math.round(this.distance),avoided:this.avoided,survivalSeconds:Math.round(survivalSeconds),powerUpsUsed:this.powerUpsUsed,paychecks:this.paychecks,paycheckCoins:this.paycheckCoins,extraLivesCollected:this.extraLivesCollected,targetCoins:this.config.targetCoins,goalReached:this.goalReached,vocabularyCollected:[...this.vocabularyCollected],vocabularySeen:this.vocabularySeen,climbGoals:this.climb?.goalsReached||0});
  }
- nextActionCue(){if(this.climb?.attached)return 'HOLD ↑ / ↓ TO CLIMB · RELEASE TO REST · SPACE TO JUMP OFF';if(this.climb?.touching())return this.config.needsWants?'CLIMB TO SKY GOALS · HOLD ↑ / TOUCH CLIMB':'OPTIONAL MONEY LADDER · HOLD ↑ TO CLIMB OR KEEP RUNNING';const next=this.entities.filter(e=>!e.done&&e.type!=='climb'&&e.x<this.width&&e.x+e.w>this.playerBox().x).sort((a,b)=>a.x-b.x)[0];if(this.slideBoostRemaining>0)return 'SLIDE BOOST · '+Math.ceil(this.slideBoostRemaining)+'s LEFT';if(!next)return 'CLEAR PATH · KEEP RUNNING';if(next.type==='slidebooster')return 'SLIDE S / TOUCH SLIDE FOR A 3-SECOND BOOST';if(next.moneyCategory==='need')return 'NEED: SLIDE S · TOUCH SLIDE';if(next.moneyCategory==='want')return 'WANT: JUMP TO COLLECT';if(next.type==='obstacle')return next.behavior==='overhead'?'HOLD DOWN TO DUCK · RELEASE AFTER THE BAR':this.config.lessonId===1?'JUMP TO CLEAR THE GROUND BOX':'JUMP OR PRESS S TO SLIDE THROUGH BOXES';return next.type==='collectible'?'JUMP FOR THE COIN ARC':next.type==='moneybox'?'FLIP + HIT ? FOR $10 · JUMP FOR $5':'REWARD AHEAD';}
+ nextActionCue(){if(this.climb?.attached)return 'HOLD ↑ / ↓ TO CLIMB · RELEASE TO REST · SPACE TO JUMP OFF';if(this.climb?.touching())return this.config.needsWants?'CLIMB TO SKY GOALS · HOLD ↑ / TOUCH CLIMB':'OPTIONAL MONEY LADDER · HOLD ↑ TO CLIMB OR KEEP RUNNING';const next=this.entities.filter(e=>!e.done&&e.type!=='climb'&&e.x<this.width&&e.x+e.w>this.playerBox().x).sort((a,b)=>a.x-b.x)[0];if(this.slideBoostRemaining>0)return 'SLIDE BOOST · '+Math.ceil(this.slideBoostRemaining)+'s LEFT';if(!next)return 'CLEAR PATH · KEEP RUNNING';if(next.type==='slidebooster')return 'SLIDE S / TOUCH SLIDE FOR A 3-SECOND BOOST';if(next.moneyCategory==='need')return 'NEED: SLIDE S · TOUCH SLIDE';if(next.moneyCategory==='want')return 'WANT: JUMP TO COLLECT';if(next.type==='obstacle')return next.behavior==='overhead'?'HOLD DOWN TO DUCK · RELEASE AFTER THE BAR':this.config.lessonId===1?'JUMP TO CLEAR THE GROUND BOX':'JUMP OR PRESS S TO SLIDE THROUGH BOXES';return next.type==='collectible'?(this.config.lessonId<=2?'JUMP FOR THE PICKUP':'JUMP FOR THE COIN ARC'):next.type==='moneybox'?'FLIP + HIT ? FOR $10 · JUMP FOR $5':'REWARD AHEAD';}
  learningCue(){
   if(!this.config.needsWants||this.paused||this.vocabFeedbackRemaining>0||this.climb?.attached)return null;
   const b=this.playerBox(),next=this.entities.filter(e=>!e.done&&(e.moneyCategory||e.type==='climb'&&this.climb?.goal&&!this.climb.goal.reached)&&e.x>b.x+b.w+Math.max(18,this.speed*.12)&&e.x<this.width+80).sort((a,b)=>a.x-b.x)[0];if(!next)return null;
@@ -141,13 +141,16 @@ export class FinancialRunner{
  updateWaterfrontRoute(dt,speed){
   this.lifeIn-=dt;this.powerIn-=dt;this.boxIn-=dt;this.routeGapRemaining-=speed*dt;
   if(this.routeGapRemaining>0)return;
+  const singleEncounter=this.config.lessonId===1||this.config.lessonId===2;
+  // Keep early learning routes to one foreground encounter, including missed items.
+  if(singleEncounter&&this.entities.some(e=>!e.done&&e.type!=='climb'&&e.x+e.w>0))return;
   if(this.climb&&(!this.climb.introduced||((this.arcade||this.config.needsWants)&&this.climb.count>0&&this.distance>=this.climb.nextDistance&&!this.entities.includes(this.climb.pole)))&&!this.entities.some(e=>e.type==='obstacle'&&!e.done&&e.x+e.w>this.player.x-100)){this.climb.spawn();this.routeGapRemaining=2400;return;}
   if(!this.routeBag?.length)this.routeBag=encounterBag();const before=this.entities.length,slot=this.routeBag.shift();this.routeSlot++;
   if(this.arcade&&slot===2&&this.config.vocabulary?.length){this.spawnVocabulary();}
   else if(slot===0||slot===2){
    const group=(this.config.needsWants?wantGroup:coinGroup)(Math.max(speed,this.speed));
    const groupSource=this.config.needsWants?this.config.collectibleSet[Math.floor(Math.random()*this.config.collectibleSet.length)]:null;
-   for(let i=0;i<group.count;i++){this.spawnCollectible(groupSource);const e=this.entities.at(-1);e.x=this.width+35+i*group.step;e.y=this.ground-group.height-(i===1?group.rise:0);if(this.config.needsWants)e.hideMoneyLabel=i!==1;}
+   for(let i=0;i<(singleEncounter?1:group.count);i++){this.spawnCollectible(groupSource);const e=this.entities.at(-1);e.x=this.width+35+i*group.step;e.y=this.ground-group.height-(i===1?group.rise:0);if(this.config.needsWants)e.hideMoneyLabel=false;}
   }else if(slot===3){
    const due=[this.config.extraLifeInterval&&this.lifeIn<=0,this.config.phase==='post'&&this.powerIn<=0,this.boxIn<=0];
    let choice=-1;for(let n=0;n<3;n++){const i=(this.routeUtilityCursor+n)%3;if(due[i]){choice=i;break;}}

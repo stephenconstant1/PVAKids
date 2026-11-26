@@ -201,3 +201,15 @@ Canvas previously painted solid cards behind those cutouts. Those cards have
 been removed from the side runner and Downtown illustrated pickups. Outlined
 labels retain contrast against the city. Original CMI PNGs, source dimensions,
 collision geometry, scoring and monetary accounting are unchanged.
+
+## Single encounters in Levels 1 and 2 (46.39)
+
+Level 1 now spawns one raised want rather than a three-item jump arc. The early
+side-runner routes in both Levels 1 and 2 hold the next encounter until the prior
+one is collected, handled or completely off screen, including missed items.
+The running scene keeps moving throughout. Other levels retain their coin arcs.
+
+Downtown Level 2 spawns one needs, wants or income pickup per encounter instead
+of five-card trails. Upper platforms carry one pickup rather than three. A
+platform remains scenery for that single encounter; it does not introduce a
+second simultaneous learning item. Existing controls, scores and goals stay intact.
