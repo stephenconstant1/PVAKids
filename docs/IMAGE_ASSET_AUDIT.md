@@ -33,3 +33,11 @@ The completed Arcade Level 2 scene adds one empty illustrated downtown backgroun
 ## Walking patrons · 46.34
 
 Three original four-pose transparent walking sheets were generated for downtown patrons: orange sweater, teal shirt/cream vest and silver-haired neighbor. They remain distinct from the six playable children. Each sheet is 2172×724 with four equal 543-pixel cells; metadata in career/patron-cycles.json records original hashes, visible bounds and a fixed body scale/baseline. Sheets are mirrored and audited without source pixel changes. All 129 assets / 258 files are recorded. Investment/effect/Bonus Wallet replacement images are requests, not claimed as generated: see LEVEL_02_IMAGE_PROMPTS.md.
+
+## Full Lesson 2 comic · 46.40
+
+Nine original 1448×1086 illustrated scenes now support Building Income Streams.
+Their descriptive CMI PNG names, source dimensions, byte counts and SHA-256 hashes
+are audited across both entry points. Generation prompts and the existing CMI crew
+and downtown references are recorded in `career/lesson-two-art.json`. The audit now
+contains 138 assets / 276 root-and-mirror files. Existing artwork is unchanged.

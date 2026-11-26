@@ -1,6 +1,6 @@
 {
-  "assetCount": 129,
-  "fileCount": 258,
+  "assetCount": 138,
+  "fileCount": 276,
   "entries": [
     {
       "original": "assets/cast/eli.png",
@@ -2898,6 +2898,204 @@
       "bytes": 1153734,
       "width": 2172,
       "height": 724,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-01-downtown-opportunities.png",
+      "description": "Lesson 2 illustrated comic 01 downtown opportunities",
+      "kind": "generated-lesson-comic",
+      "sha256": "bc6be54a3bb70d4010cf46256b9aabe26d866e35bcb93ed7ce21951ef750a05c",
+      "bytes": 3207853,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-01-downtown-opportunities.png",
+      "description": "Lesson 2 illustrated comic 01 downtown opportunities",
+      "kind": "generated-lesson-comic",
+      "sha256": "bc6be54a3bb70d4010cf46256b9aabe26d866e35bcb93ed7ce21951ef750a05c",
+      "bytes": 3207853,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-02-earned-income.png",
+      "description": "Lesson 2 illustrated comic 02 earned income",
+      "kind": "generated-lesson-comic",
+      "sha256": "419f8875cb3c08bd2f45b14cbd9345710ea2acd736fd2fc20d99fbfac85385d4",
+      "bytes": 2799633,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-02-earned-income.png",
+      "description": "Lesson 2 illustrated comic 02 earned income",
+      "kind": "generated-lesson-comic",
+      "sha256": "419f8875cb3c08bd2f45b14cbd9345710ea2acd736fd2fc20d99fbfac85385d4",
+      "bytes": 2799633,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-03-business-income.png",
+      "description": "Lesson 2 illustrated comic 03 business income",
+      "kind": "generated-lesson-comic",
+      "sha256": "5939a559521815bb12851dd6c42181a55823d02d0e3394c5a345c1249330ca70",
+      "bytes": 3089951,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-03-business-income.png",
+      "description": "Lesson 2 illustrated comic 03 business income",
+      "kind": "generated-lesson-comic",
+      "sha256": "5939a559521815bb12851dd6c42181a55823d02d0e3394c5a345c1249330ca70",
+      "bytes": 3089951,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-04-freelance-income.png",
+      "description": "Lesson 2 illustrated comic 04 freelance income",
+      "kind": "generated-lesson-comic",
+      "sha256": "84efbda58c6ed500e05b744e4e6587d68298fb5eb82703a9b95ec3d38176654f",
+      "bytes": 2974413,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-04-freelance-income.png",
+      "description": "Lesson 2 illustrated comic 04 freelance income",
+      "kind": "generated-lesson-comic",
+      "sha256": "84efbda58c6ed500e05b744e4e6587d68298fb5eb82703a9b95ec3d38176654f",
+      "bytes": 2974413,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-05-investment-income.png",
+      "description": "Lesson 2 illustrated comic 05 investment income",
+      "kind": "generated-lesson-comic",
+      "sha256": "77b2f2aac0e12a146237011a96ff58ebefa1e1ecd6895e668d33090a0b42c784",
+      "bytes": 2840839,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-05-investment-income.png",
+      "description": "Lesson 2 illustrated comic 05 investment income",
+      "kind": "generated-lesson-comic",
+      "sha256": "77b2f2aac0e12a146237011a96ff58ebefa1e1ecd6895e668d33090a0b42c784",
+      "bytes": 2840839,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-06-rental-income.png",
+      "description": "Lesson 2 illustrated comic 06 rental income",
+      "kind": "generated-lesson-comic",
+      "sha256": "f9bd17b2a1dc53e972789865aea3aa6bf310cd959b969a95fa1c7ec7a9f83257",
+      "bytes": 2931288,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-06-rental-income.png",
+      "description": "Lesson 2 illustrated comic 06 rental income",
+      "kind": "generated-lesson-comic",
+      "sha256": "f9bd17b2a1dc53e972789865aea3aa6bf310cd959b969a95fa1c7ec7a9f83257",
+      "bytes": 2931288,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-07-creative-income.png",
+      "description": "Lesson 2 illustrated comic 07 creative income",
+      "kind": "generated-lesson-comic",
+      "sha256": "7ecbac928f611401a14f6857654b408d41e89474d1cc229fba05f912fca617ee",
+      "bytes": 3007214,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-07-creative-income.png",
+      "description": "Lesson 2 illustrated comic 07 creative income",
+      "kind": "generated-lesson-comic",
+      "sha256": "7ecbac928f611401a14f6857654b408d41e89474d1cc229fba05f912fca617ee",
+      "bytes": 3007214,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-08-passive-income.png",
+      "description": "Lesson 2 illustrated comic 08 passive income",
+      "kind": "generated-lesson-comic",
+      "sha256": "49803d0e17d89067e4cb239c0d4a8c86b429c99e3d9c2a08304422054496d12c",
+      "bytes": 2890824,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-08-passive-income.png",
+      "description": "Lesson 2 illustrated comic 08 passive income",
+      "kind": "generated-lesson-comic",
+      "sha256": "49803d0e17d89067e4cb239c0d4a8c86b429c99e3d9c2a08304422054496d12c",
+      "bytes": 2890824,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "assets/crew/income-comic/CMI_lesson-02-09-plan-more-than-one-stream.png",
+      "description": "Lesson 2 illustrated comic 09 plan more than one stream",
+      "kind": "generated-lesson-comic",
+      "sha256": "45e49a897a9913a30823fe46f49c0c3da132f3a4751dc60868fb89ecb7d7a424",
+      "bytes": 2962987,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG"
+    },
+    {
+      "original": null,
+      "renamed": "money-ops/assets/crew/income-comic/CMI_lesson-02-09-plan-more-than-one-stream.png",
+      "description": "Lesson 2 illustrated comic 09 plan more than one stream",
+      "kind": "generated-lesson-comic",
+      "sha256": "45e49a897a9913a30823fe46f49c0c3da132f3a4751dc60868fb89ecb7d7a424",
+      "bytes": 2962987,
+      "width": 1448,
+      "height": 1086,
       "format": "PNG"
     }
   ],

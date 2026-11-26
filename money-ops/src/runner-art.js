@@ -1,4 +1,4 @@
-import {installedRunnerArt,runnerRouteArt} from './runner-art-manifest.js?v=46.39';
+import {installedRunnerArt,runnerRouteArt} from './runner-art-manifest.js?v=46.40';
 
 // Only build-verified local files are requested. Existing vector art remains the fallback.
 export class RunnerArtwork {

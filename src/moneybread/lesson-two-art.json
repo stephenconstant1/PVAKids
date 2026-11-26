@@ -1,0 +1,102 @@
+{
+    "lessonId": 2,
+    "title": "Building Income Streams",
+    "kind": "generated-lesson-comic",
+    "references": [
+        "assets/crew/CMI_moneybread-city-crew-approved-everest.png",
+        "assets/environments/references/CMI_level-02-downtown-business-district.png"
+    ],
+    "stylePrompt": "Create ONE full-bleed landscape 4:3 illustrated comic scene, highest supported native resolution. Match the attached CMI Kids crew's exact identities, warm polished storybook 3D cartoon illustration and bright Moneybread City business district. Kanyon: boy, brown skin, short tight dark curls, green hoodie, dark cargo pants. Maya: girl, brown skin, long dark curls, yellow headband, purple hoodie. Everest: boy, brown skin, short dark curls, blue jacket, yellow shirt, tan cargo pants. Sofia: girl, warm tan skin, straight brown hair, pink hoodie, blue jeans. Zion: boy, brown skin, short dark curls, glasses, red hoodie, dark pants. Ruby: girl, fair skin, long wavy auburn hair, purple hoodie, blue jeans. Natural clearly defined noses, eyes and hands. Keep clothing and ages consistent. Rich teal, cream, coral and golden colors, warm daylight, crisp expressive faces, lush planters and elegant downtown storefronts. No printed words, lettering, numbers, logos, watermarks, captions, speech bubbles, panel borders or collage; all instructional text is provided separately by the app. Friendly safe educational scene; no giant floating coins, no treasure fantasy. Original scene, not a copy of the supplied layout. ",
+    "scenes": [
+        {
+            "id": "01-downtown-opportunities",
+            "image": "assets/crew/income-comic/CMI_lesson-02-01-downtown-opportunities.png",
+            "prompt": "Wide establishing scene: all six kids meet on a pedestrian plaza at the entrance of the charming downtown business district, discovering a bakery with striped awning, neighborhood market, repair workshop, bank building and an art kiosk. They look curious and point to these different opportunities. Strong clear story composition with the group in the lower middle, city avenue receding behind. Do not show kids running into traffic.",
+            "sha256": "bc6be54a3bb70d4010cf46256b9aabe26d866e35bcb93ed7ce21951ef750a05c",
+            "bytes": 3207853,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "02-earned-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-02-earned-income.png",
+            "prompt": "Inside the cheerful family bakery. Kanyon in green and Everest in blue/yellow help an adult baker by carefully arranging bread bags and serving a smiling customer at the counter. Adult baker acknowledges their useful work with a small plain payment envelope. Maya and Zion watch thoughtfully. Show time, helpful work and skills through action, with no clocks with numbers or text.",
+            "sha256": "419f8875cb3c08bd2f45b14cbd9345710ea2acd736fd2fc20d99fbfac85385d4",
+            "bytes": 2799633,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "03-business-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-03-business-income.png",
+            "prompt": "At a small neighborhood produce market beneath a teal awning. Maya with yellow headband and Sofia in pink organize a beautiful basket of fruit and bread for a smiling parent customer. Kanyon helps set up the stand; Ruby in purple designs an arrangement of flowers. An adult market owner supervises. Show products meeting a customer's need, not a giant pile of money.",
+            "sha256": "5939a559521815bb12851dd6c42181a55823d02d0e3394c5a345c1249330ca70",
+            "bytes": 3089951,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "04-freelance-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-04-freelance-income.png",
+            "prompt": "A welcoming downtown library tutoring nook near a sunny street window. Zion in red/glasses helps a younger child with a simple picture puzzle on paper; Everest in blue/yellow helps another child with unnumbered shapes and books. Maya discusses the completed small project with the children's adult parent, holding a simple blank checklist clipboard. Independent helpful service for a customer. No writing or numbers on any paper.",
+            "sha256": "84efbda58c6ed500e05b744e4e6587d68298fb5eb82703a9b95ec3d38176654f",
+            "bytes": 2974413,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "05-investment-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-05-investment-income.png",
+            "prompt": "In a bright neighborhood bank learning corner overlooking the downtown street. An adult financial educator shows Zion in red/glasses, Maya in purple/yellow headband and Everest in blue/yellow a small clear jar of coins beside two healthy potted seedlings and simple unlabelled pie-shaped ownership tokens. Curious kids ask and observe. Convey patient learning about saving and investments; no rising arrows, guaranteed gains, jackpots, money trees, numerical charts or printed text.",
+            "sha256": "77b2f2aac0e12a146237011a96ff58ebefa1e1ecd6895e668d33090a0b42c784",
+            "bytes": 2840839,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "06-rental-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-06-rental-income.png",
+            "prompt": "Outside a pleasant downtown home and a tidy community tool shed. An adult property owner lends the key to a small clean storage space to a smiling adult customer, who carries a gardening tool box. Sofia in pink, Kanyon in green and Ruby in purple/auburn observe how letting someone use property can help them. Warm neighborly exchange, no sale signs or text, no implication that borrowing is free money.",
+            "sha256": "f9bd17b2a1dc53e972789865aea3aa6bf310cd959b969a95fa1c7ec7a9f83257",
+            "bytes": 2931288,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "07-creative-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-07-creative-income.png",
+            "prompt": "At a colorful downtown art-and-design kiosk. Ruby with long auburn hair and purple hoodie and Sofia in pink show their original beautiful flower illustration to a smiling adult customer. Maya with yellow headband holds a matching handmade book with blank cover. A small easel, paintbrushes and a simple microphone illustrate art, writing and music. Creative work solves a customer's request. No writing or logos.",
+            "sha256": "7ecbac928f611401a14f6857654b408d41e89474d1cc229fba05f912fca617ee",
+            "bytes": 3007214,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "08-passive-income",
+            "image": "assets/crew/income-comic/CMI_lesson-02-08-passive-income.png",
+            "prompt": "In a cozy creative studio after careful work. Ruby in purple/auburn and Zion in red/glasses proudly show an adult mentor an original illustrated flower print they finished. Several matching prints are neatly displayed on a shelf, and one smiling adult customer chooses a copy while another kid in the background maintains the display. Convey that previously created work can be sold again, with setup and care still required. No sleeping, effortless money, numbered screens or guarantees. No text.",
+            "sha256": "49803d0e17d89067e4cb239c0d4a8c86b429c99e3d9c2a08304422054496d12c",
+            "bytes": 2890824,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        },
+        {
+            "id": "09-plan-more-than-one-stream",
+            "image": "assets/crew/income-comic/CMI_lesson-02-09-plan-more-than-one-stream.png",
+            "prompt": "Final group scene: all six CMI kids gather around a cafe plaza table in downtown Moneybread City, making a thoughtful plan with blank picture-only cards representing a bakery, books/tutoring, repair tools, savings/investments, a key, an art print and a small reusable creative project. Cards are separated neatly across the table, not floating. Kanyon points to a simple blank clock face while Maya places two chosen picture cards together; the crew smiles, balancing time and different useful ways to earn. Bakery and bank in warm background. No words or numbers.",
+            "sha256": "45e49a897a9913a30823fe46f49c0c3da132f3a4751dc60868fb89ecb7d7a424",
+            "bytes": 2962987,
+            "width": 1448,
+            "height": 1086,
+            "format": "PNG"
+        }
+    ]
+}

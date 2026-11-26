@@ -1,5 +1,6 @@
+import {lessonTwoComic} from './lesson-two-comic.js?v=46.40';
 import {withLessonComic,lessonComicOpen,lessonComicRead,comicEscape} from './lesson-comic.js';
-import {lessonOneComic} from './lesson-one-comic.js?v=46.39';
+import {lessonOneComic} from './lesson-one-comic.js?v=46.40';
 import {missions} from './content.js';
 import {choose,netWorth,rank,resolve,missionScore,passingScore} from './engine.js';
 import {effectLabels} from './finance.js';
@@ -203,6 +204,7 @@ function garageRepairScene(progress){
 }
 export function visualMission(p,button,escape){
  const a=p.active,m=missions.find(m=>m.id===a.id);let body='';
+ if(a.id===2&&['brief','learn','choice'].includes(a.step)&&!a.lessonComicDone)return `<section class="mission-body visual-play income-comic-host">${lessonTwoComic(a,p.avatar,button,escape,p.muted)}</section>`;
  if(a.id>=5)return advancedVisual(p,a,m,button);
  if(['brief','learn'].includes(a.step)&&a.id===3&&a.fromEarning){
   const earned=a.fromEarning.amount??a.wallet.cash;

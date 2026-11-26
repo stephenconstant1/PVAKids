@@ -1,4 +1,4 @@
-import {moneyExamples} from './needs-wants.js?v=46.39';
+import {moneyExamples} from './needs-wants.js?v=46.40';
 import {missions} from './content.js';
 import {lessonVocabulary} from './runner-vocabulary.js';
 
